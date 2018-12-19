@@ -11,6 +11,7 @@
 	1. Windows:
 		* 仅支持**Windows 10 64位**，且安装了较新的更新。
 		* [Git](https://git-scm.com/)，安装时选择 “Run Git from the Windows Command Prompt”
+		* 推荐顺便安装GitHub for windows
 	2. Linux:
 		* 仅支持比较新的发行版（比如**最新版**Ubuntu、Fedora、Arch等，不支持CentOS、老的Ubuntu等）
 		* 安装以下软件包（`dnf install -y`、`apt install -y`……）
@@ -61,6 +62,10 @@
 ### windows 上的特别说明：
 * 首次运行 start.ps1 的时候可能会请求管理员权限，以安装编译器（msbuild等）
 * 不要用 `yarn add`，直接修改 `package.json` 然后再次执行 install-dependency
+
+### 已知问题：
+* windows上首次安装脚本不可靠。如果尝试几次都不行，需要手动安装[MSBuild 2015](https://www.microsoft.com/en-us/download/details.aspx?id=48159)
+* Linux上`release-build`可能失败，到`.release/kendryte-ide-xxxxx`中手动运行`yarn install`成功后再试
 
 # License
 
