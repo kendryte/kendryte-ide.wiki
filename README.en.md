@@ -1,71 +1,71 @@
 
-基于开源的[VS Code](https://code.visualstudio.com)
+Based on a wonderful editor: [VS Code](https://code.visualstudio.com)
 
-这里是开发说明，使用相关信息在：    
-* [论坛](https://forum.kendryte.com/)
+This README is only for development, usage and others please see:
+* [Forum](https://forum.kendryte.com/)
 * [Issue List](https://github.com/kendryte/kendryte-ide/issues)
-* [Wiki](https://github.com/kendryte/kendryte-ide/wiki)
+* [Wiki](https://github.com/kendryte/kendryte-ide/wiki) (working...)
 
-# 开发、发布前的准备
-1. 安装系统级依赖：
+**Never use root or turnoff UAC**
+
+# Prepare for development and release
+1. install system requirements:
 	1. Windows:
-		* 仅支持**Windows 10 64位**，且安装了较新的更新。
-		* [Git](https://git-scm.com/)，安装时选择 “Run Git from the Windows Command Prompt”
-		* 推荐顺便安装GitHub for windows
+		* Only supports **Windows 10 x64**, with newest patch.
+		* [Git](https://git-scm.com/), Must select at least "Run Git from the Windows Command Prompt" during install.
+		* Recommend install: GitHub for windows (can not replace original Git, just recommend)
 	2. Linux:
-		* 仅支持比较新的发行版（比如**最新版**Ubuntu、Fedora、Arch等，不支持CentOS、老的Ubuntu等）
-		* 安装以下软件包（`dnf install -y`、`apt install -y`……）
-		```dnf
+		* Only supports newer distro (eg. Ubuntu>=18, Fedora, Arch. Not support: CentOS, old Ubuntu)
+		* install package with your package-manager:
+		```text
 	    bash wget curl tar xz findutils git
 	    make gcc-c++ libstdc++ gtk2 libXtst libXScrnSaver GConf2 alsa-lib
 	    libsecret-devel libX11-devel libxkbfile-devel
 	    wqy-zenhei-fonts wqy-unibit-fonts wqy-bitmap-fonts # locale font
         ```
 	3. Mac:
-		* 先确认系统版本较新
-		* 如果没有homebrew需要先安装
+		* Please use a newer version of MAC
+		* Install Xcode from AppStore
+		* Install homebrew, and run:
 		```bash
 		brew install coreutils p7zip findutils gnu-tar gnu-sed gawk gnutls gnu-indent gnu-getopt wget md5sha1sum gnutls --with-default-names
 		```
-		* 在 ~/.bashrc 中添加一行：
+		* append line to `~/.bashrc`:
 		```bash
 		export PATH="/usr/local/opt/coreutils/libexec/gnubin:$PATH"
 		```
-1. 启动一个终端（如果是windows，则启动powershell，而不是cmd）
-1. 下载源码，cd进去 `git clone git@github.com:kendryte/kendryte-ide.git && cd kendryte-ide`
-1. 加载所需的环境： 👈 之后每次从这步开始
-	1. windows：`.\my-scripts\start.ps1` 如果提示禁止运行，参考 [powershell运行策略](https://docs.microsoft.com/zh-cn/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-6)
+1. Start a terminal (powershell on windows, not cmd)
+1. Clone source code and change dir: `git clone git@github.com:kendryte/kendryte-ide.git && cd kendryte-ide`
+1. Load shell profile: 
+	1. windows: `.\my-scripts\start.ps1` If you got a permission alert, see [powershell script policy](https://docs.microsoft.com/zh-cn/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-6)
 	1. Linux & Mac: `./my-scripts/start.sh`
-1. 等待安装必须的依赖，完成时，会提示 “ > The anwser is 42 < ”
+1. Wait a minute, we need install some package during first run. When complete, you will see " > The anwser is 42 < "
 
-😘 每个命令行窗口都需要运行 start.ps1 或者 start.sh。    
-😘 但首次运行成功（或失败）前，不要同时运行另一个，容易产生冲突。
+😘 Every terminal window need to run start.ps1 or start.sh before you do other thing    
+😘 Do NOT run another `start` before first one success
 
-## 通过源码运行
-1. 需要开启至少2个终端窗口
-1. 首次调试时，执行 install-dependency，等它完成（可能会很久）
-1. 其中一个终端窗口执行 start-watch
-1. 等待约1分钟，显示类似“compilation success”的消息后，继续下一步
-1. 在另外一个窗口执行 start-code
+## Run IDE from source
+1. Open at least 2 terminals
+1. **Only first time**, run `install-dependency` and wait it complete. (this is really slow)
+1. Run `start-watch` in 1st terminal
+1. Wait about 1m, you will see something like "compilation success" (it's green), goto next step
+1. Run `start-debug` in 2nd terminal
 
-## 发布新版本
-1. 执行 build
-1. 等待半小时左右，生成的文件保存在 `.release/release-files`
-1. 如果中途出错，日志在 `.release/logs/build.log`
+## Make release
+1. release-build
+1. wait no more than 30m, build result is in `.release/release-files`
+1. If something failed, the log is in `.release/logs` (build.log)
 
-### 说明：
-* 除了下面说明外，所有脚本都不需要管理员权限。程序中包含大量第三方代码，使用root或管理员权限导致问题概不负责。
-* 调试需要6GB左右（磁盘空间）
-* 生成需要4GB左右
-* 调试和生成使用的文件夹不同，同时又要调试又要生成，则需要10GB
+### Note:
+* Please do NOT use any root permission. And do not allow UAC elevation. This project contains large amont of 3rd party code. (but we need admin in some case, see wiki for more info)
+* You need a quick and large disk. SSD with > 20G free space is ok.
 
-### windows 上的特别说明：
-* 首次运行 start.ps1 的时候可能会请求管理员权限，以安装编译器（msbuild等）
-* 不要用 `yarn add`，直接修改 `package.json` 然后再次执行 install-dependency
+##### Windows note:
+* Do not run `yarn add`. modify `package.json` by hand and re-run `install-dependency`.
 
-### 已知问题：
-* windows上首次安装脚本不可靠。如果尝试几次都不行，需要手动安装[MSBuild 2015](https://www.microsoft.com/en-us/download/details.aspx?id=48159)
-* Linux上`release-build`可能失败，到`.release/kendryte-ide-xxxxx`中手动运行`yarn install`成功后再试
+### Known issues:
+* `start.ps1` on Windows is not stable, If it cannot install msbuild, please install it manually: [MSBuild 2015](https://www.microsoft.com/en-us/download/details.aspx?id=48159)
+* Linux `release-build` is about to fail. open another terminal, `cd .release/kendryte-ide-xxxxx` and `yarn install`, then `release-build` again.
 
 # License
 
