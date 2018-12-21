@@ -5,7 +5,7 @@ To make IDE compile your code, you are required to:
 * Create a file named as "kendryte-package.json" in the root of your opened folder.
 * Edit this file. (see below)
 
-# content of kendryte-package.json
+# Content of kendryte-package.json
 Initial content should be: (paste this into empty kendryte-package.json)
 ```json
 {
@@ -20,7 +20,7 @@ Available fields:
 |version|String|Your package version, like "1.2.3"|
 |type|Selection|Set to `excutable` or `library` based on your project type|
 |source|String Set|Array of file path globs, cmake will find source from these path|
-|include|String Set|Array of folder path, add to c/c++ include path. When your project is a library, your exported `.h` should be placed inside one of this folders|
+|include|String Set|Array of folder path, add to **global** c/c++ include path. When your project is a library, your exported `.h` should be placed inside one of this folders|
 |dependency|String Map|An ID to "download url" map, download url can be version number if download from package registry|
 |definitions|String(or Number) Map|Key value pairs in this object will becomes `#define` during compile. When the key ends with `:RAW`, or the value is a number, the value will not wrapped with double quotes. *The value can be overwrite from parent project*|
 |properties|String Map|Key value pairs in this object will add to CMake `set_target_properties` function|
