@@ -53,3 +53,13 @@ You can use glob(*) to include many files, or write a full list to them.
 Do not use something like "src/*" to "include all files" in a folder, It's dangerous!    
 At least set extension names like: "src/*.c"
 
+# `definitions`
+This field is designed for library, let people pass options to your library. executable project can simple define anything in a `.c` file.
+
+Examples:
+* `"SOMETHING": "VALUE"` → `#define SOMETHING "VALUE"`
+* `"SomeThing": 123` → `#define SomeThing 123`
+* `"ADD(A,B):RAW": "A + B"` → `#define ADD(A,B) A + B`
+
+
+
