@@ -1,1 +1,3 @@
-[HOWTOS](HOWTO/index.md)
+* [HowTos](HOWTO/)
+* [FAQ](FAQ/)
+* [PinedLinks](URL/)
