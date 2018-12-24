@@ -18,17 +18,14 @@ This README is only for development, usage and others please see:
 		* Only supports newer distro (eg. Ubuntu>=18, Fedora, Arch. Not support: CentOS, old Ubuntu)
 		* install package with your package-manager:
 		```text
-	    bash wget curl tar xz findutils git
-	    make gcc-c++ libstdc++ gtk2 libXtst libXScrnSaver GConf2 alsa-lib
-	    libsecret-devel libX11-devel libxkbfile-devel
-	    wqy-zenhei-fonts wqy-unibit-fonts wqy-bitmap-fonts # locale font
+	    bash wget curl tar xz findutils git make gcc-c++ libstdc++ gtk2 libXtst libXScrnSaver GConf2 alsa-lib libsecret-devel libX11-devel libxkbfile-devel wqy-zenhei-fonts wqy-unibit-fonts wqy-bitmap-fonts
         ```
 	3. Mac:
 		* Please use a newer version of MAC
 		* Install Xcode from AppStore
 		* Install homebrew, and run:
 		```bash
-		brew install coreutils p7zip findutils gnu-tar gnu-sed gawk gnutls gnu-indent gnu-getopt wget md5sha1sum gnutls --with-default-names
+		brew install xz coreutils p7zip findutils gnu-tar gnu-sed gawk gnutls gnu-indent gnu-getopt wget md5sha1sum gnutls --with-default-names
 		```
 		* append line to `~/.bashrc`:
 		```bash
