@@ -13,15 +13,6 @@
 
 <details>
 <summary>
-📁FAQ
-</summary>
-
-* 
-
-</details>
-
-<details>
-<summary>
 📁Documents
 </summary>
 
