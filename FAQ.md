@@ -1,7 +1,8 @@
 ### How to install toolchain/cmake/... with it?
-No, don't do that, IDE is a standalone application, without any dendency. *(except linux)*
+No, don't do that, IDE is a standalone application, without any dendency. *(except linux)*    
+IDE is in early beta, if something not work, you found a bug. Please contact us, we really need your feedback.
 
-## Can I use another version of toolchain/cmake/... with it?
+### Can I use another version of toolchain/cmake/... with it?
 No.
 
 ### How to clean uninstall it?
