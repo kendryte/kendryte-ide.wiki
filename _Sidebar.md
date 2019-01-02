@@ -19,3 +19,12 @@
 * 
 
 </details>
+
+<details>
+<summary>
+📁Documents
+</summary>
+
+* [kendryte-package.json](package.json.en) [中文](kendryte-package.json.cn)
+
+</details>
