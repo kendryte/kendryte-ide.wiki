@@ -1,10 +1,3 @@
-# To start a project
-To make IDE compile your code, you are required to:
-* Open a folder (File Menu→Open Folder). In this state, bottom status bar will becomes blue, not purple.
-* This folder must contains all your code. Recommend to store your code inside a sub directory, like official examples.
-* Create a file named as "kendryte-package.json" in the root of your opened folder.
-* Edit this file. (see below)
-
 # Content of kendryte-package.json
 Initial content should be: (paste this into empty kendryte-package.json)
 ```json
