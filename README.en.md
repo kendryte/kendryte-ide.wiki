@@ -8,4 +8,5 @@ This README is only for development, usage and others please see:
 
 **Never use root or turnoff UAC**
 
-# Warning: README is outdated, please wait a few days.
+# README is outdated, please wait a few days.
+new version is coming soon.
