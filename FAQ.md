@@ -19,3 +19,6 @@ You probably need install dependency before compile.
 Your library should develop with IDE (or you must make file struct fit our requirement), and your package **must** have a GitHub repo.    
 Then you need to open an issue describe your package, we will review and put it into package list.
 
+### Why display language cannot change?
+This is a known issue, I'm solving it.
+
