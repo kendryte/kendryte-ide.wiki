@@ -22,3 +22,6 @@ Then you need to open an issue describe your package, we will review and put it 
 ### Why display language cannot change?
 This is a known issue, I'm solving it.
 
+### Do I need to install both updater AND offlinepackages?
+???
+
