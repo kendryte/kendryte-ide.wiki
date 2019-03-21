@@ -16,6 +16,8 @@
 📁Documents
 </summary>
 
-* [kendryte-package.json](package.json.en) [中文](kendryte-package.json.cn)
+* [How to configure project](package.json.en)   
+[如何设置项目](kendryte-package.json.cn)   
+[Schema](package.json)
 
 </details>
