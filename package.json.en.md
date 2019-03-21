@@ -20,8 +20,6 @@ Simple informational field, Only usefull if you publish your library.
 Set your prebuilt library file path.
 This is only visible if your project type is 
 
-*Other visible fileds see below*
-
 ## `Library` Project Fields
 
 
