@@ -11,9 +11,9 @@
 	1. Windows:
 		* 仅支持**Windows 10 64位**，且安装了较新的更新。
 		* [Git](https://git-scm.com/)，安装时选择 “Run Git from the Windows Command Prompt”
-		* 推荐顺便安装GitHub for windows
+		* 推荐顺便安装 GitHub for windows
 	2. Linux:
-		* 仅支持比较新的发行版（比如**最新版**Ubuntu、Fedora、Arch等，不支持CentOS、老的Ubuntu等）
+		* 仅支持比较新的发行版（比如**最新版** Ubuntu、Fedora、Arch 等，不支持 CentOS、老的 Ubuntu 等）
 		* 安装以下软件包（`dnf install -y`、`apt install -y`……）
 		```dnf
 	    bash wget curl tar xz findutils git
@@ -23,7 +23,8 @@
         ```
 	3. Mac:
 		* 先确认系统版本较新
-		* 如果没有homebrew需要先安装
+		* 如果没有 Homebrew 需要先安装
+		* 使用 Homebrew 安装系统级依赖
 		```bash
 		brew install xz coreutils p7zip findutils gnu-tar gnu-sed gawk gnutls gnu-indent gnu-getopt wget md5sha1sum gnutls --with-default-names
 		```
@@ -31,10 +32,10 @@
 		```bash
 		export PATH="/usr/local/opt/coreutils/libexec/gnubin:$PATH"
 		```
-1. 启动一个终端（如果是windows，则启动powershell，而不是cmd）
-1. 下载源码，cd进去 `git clone git@github.com:kendryte/kendryte-ide.git && cd kendryte-ide`
+1. 启动一个终端（如果是 Windows，则启动 powershell，而不是 cmd）
+1. 下载源码，cd 进去 `git clone git@github.com:kendryte/kendryte-ide.git && cd kendryte-ide`
 1. 加载所需的环境： 👈 之后每次从这步开始
-	1. windows：`.\my-scripts\start.ps1` 如果提示禁止运行，参考 [powershell运行策略](https://docs.microsoft.com/zh-cn/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-6)
+	1. windows：`.\my-scripts\start.ps1` 如果提示禁止运行，参考 [powershell 运行策略](https://docs.microsoft.com/zh-cn/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-6)
 	1. Linux & Mac: `./my-scripts/start.sh`
 1. 等待安装必须的依赖，完成时，会提示 “ > The anwser is 42 < ”
 
@@ -60,12 +61,12 @@
 * 调试和生成使用的文件夹不同，同时又要调试又要生成，则需要10GB
 
 ### windows 上的特别说明：
-* 首次运行 start.ps1 的时候可能会请求管理员权限，以安装编译器（msbuild等）
+* 首次运行 start.ps1 的时候可能会请求管理员权限，以安装编译器（msbuild 等）
 * 不要用 `yarn add`，直接修改 `package.json` 然后再次执行 install-dependency
 
 ### 已知问题：
-* windows上首次安装脚本不可靠。如果尝试几次都不行，需要手动安装[MSBuild 2015](https://www.microsoft.com/en-us/download/details.aspx?id=48159)
-* Linux上`release-build`可能失败，到`.release/kendryte-ide-xxxxx`中手动运行`yarn install`成功后再试
+* windows上首次安装脚本不可靠。如果尝试几次都不行，需要手动安装 [MSBuild 2015](https://www.microsoft.com/en-us/download/details.aspx?id=48159)
+* Linux 上`release-build`可能失败，到`.release/kendryte-ide-xxxxx`中手动运行`yarn install`成功后再试
 
 # License
 
