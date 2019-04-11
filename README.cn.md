@@ -64,7 +64,7 @@
 3. 其中一个终端窗口在 kendryte-shell 中执行 start-watch
 4. 等待约1分钟，显示类似“compilation success”的消息后，继续下一步
 5. 新建系统级 bash 窗口，进入 kendryte-ide-shell 项目，执行 yarn watch
-6. 上一个 bash 窗口出现 Starting 'scripts:watch:ts' 字样后新建系统级 bash 窗口，进入 kendryte-ide-shell 项目，执行 yarn start，即可启动项目
+6. 上一个 bash 窗口出现 Starting 'scripts:<zero-width space>watch:ts' 字样后新建系统级 bash 窗口，进入 kendryte-ide-shell 项目，执行 yarn start，即可启动项目
 
 ## 发布新版本
 1. 执行 build
