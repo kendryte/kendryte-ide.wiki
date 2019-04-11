@@ -35,19 +35,36 @@
 1. 启动一个终端（如果是 Windows，则启动 powershell，而不是 cmd）
 1. 下载源码，cd 进去 `git clone git@github.com:kendryte/kendryte-ide.git && cd kendryte-ide`
 1. 加载所需的环境： 👈 之后每次从这步开始
-	1. windows：`.\my-scripts\start.ps1` 如果提示禁止运行，参考 [powershell 运行策略](https://docs.microsoft.com/zh-cn/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-6)
-	1. Linux & Mac: `./my-scripts/start.sh`
-1. 等待安装必须的依赖，完成时，会提示 “ > The anwser is 42 < ”
+	1. 下载 kendryte-ide-shell 客户端项目并进入
+		```bash
+		git clone https://github.com/GongT/kendryte-ide-shell && cd kendryte-ide-shell
+		```
+		kendryte-ide 和 kendryte-ide-shell 目录关系如下
+		- Dir
+			- kendryte-ide
+			- kendryte-ide-shell
+	2. 安装 kendryte-ide-shell 项目所需依赖
+		```bash
+		yarn install
+		```
+	3. 配置 S3 密钥
+
+		该步骤请联系管理员[GongT](https://github.com/GongT)
+	4. 在 kendryte-ide-shell 环境中打开 kendryte-ide 项目
+		1. windows：`.\my-scripts\start.ps1` 如果提示禁止运行，参考 [powershell 运行策略](https://docs.microsoft.com/zh-cn/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-6)
+		1. Linux & Mac: `./my-scripts/start.sh`
+	5. 在 kendryte-ide-shell 中执行 `install-dependency` 以安装 kendryte-ide 的依赖
 
 😘 每个命令行窗口都需要运行 start.ps1 或者 start.sh。    
 😘 但首次运行成功（或失败）前，不要同时运行另一个，容易产生冲突。
 
 ## 通过源码运行
-1. 需要开启至少2个终端窗口
-1. 首次调试时，执行 install-dependency，等它完成（可能会很久）
-1. 其中一个终端窗口执行 start-watch
-1. 等待约1分钟，显示类似“compilation success”的消息后，继续下一步
-1. 在另外一个窗口执行 start-code
+1. 系统级 bash 入口统一从 kendryte-ide-shell 进入，在执行 ./scripts/start.sh 或 ./scripts/start.ps1 后 kendryte-shell 会自动进入 kendryte-ide 目录 
+2. 首次需要开启至少3个终端窗口
+3. 其中一个终端窗口在 kendryte-shell 中执行 start-watch
+4. 等待约1分钟，显示类似“compilation success”的消息后，继续下一步
+5. 新建系统级 bash 窗口，进入 kendryte-ide-shell 项目，执行 yarn watch
+6. 上一个 bash 窗口出现 Starting 'scripts:watch:ts' 字样后新建系统级 bash 窗口，进入 kendryte-ide-shell 项目，执行 yarn start，即可启动项目
 
 ## 发布新版本
 1. 执行 build
