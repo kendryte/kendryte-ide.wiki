@@ -9,6 +9,9 @@
 * [Start Project](HOWTO-0002-Start-Project-and-File-Structure)    
 [开始项目](HOWTO-0002-如何编译代码，以及项目目录结构说明)
 
+* [Debug](HOWTO-0003-Start-Debug)    
+[调试](HOWTO-0003-如何调试)
+
 </details>
 
 <details>
