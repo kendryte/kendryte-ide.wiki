@@ -51,8 +51,8 @@
 
 		该步骤请联系管理员[GongT](https://github.com/GongT)
 	4. 在 kendryte-ide-shell 环境中打开 kendryte-ide 项目
-		1. windows：`.\my-scripts\start.ps1` 如果提示禁止运行，参考 [powershell 运行策略](https://docs.microsoft.com/zh-cn/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-6)
-		1. Linux & Mac: `./my-scripts/start.sh`
+		1. windows：`.\scripts\start.ps1` 如果提示禁止运行，参考 [powershell 运行策略](https://docs.microsoft.com/zh-cn/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-6)
+		1. Linux & Mac: `./scripts/start.sh`
 	5. 在 kendryte-ide-shell 中执行 `install-dependency` 以安装 kendryte-ide 的依赖
 
 😘 每个命令行窗口都需要运行 start.ps1 或者 start.sh。    
